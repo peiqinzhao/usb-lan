@@ -1,0 +1,39 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/usb-lan-core",
+    "crates/usb-lan-server",
+    "crates/usb-lan-client",
+    "crates/usb-lan-gui",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Peiqin Zhao"]
+
+[workspace.dependencies]
+# Shared dependencies
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+clap = { version = "4", features = ["derive"] }
+toml = "0.8"
+dirs = "5"
+
+# USB
+nusb = "0.1"
+
+# macOS specific
+core-graphics = "0.24"
+core-foundation = "0.10"
+
+# GUI (Tauri)
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-build = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+serde_json = "1"

@@ -1,0 +1,35 @@
+# Build artifacts
+/target/
+**/target/
+
+# Node.js
+node_modules/
+dist/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Rust
+**/*.rs.bk
+
+# Environment
+.env
+.env.local
+
+# Temporary files
+*.tmp
+*.log
+
+# Development notes
+CLAUDE.md
+
+# Release binaries (stored separately / in GitHub releases)
+/releases/

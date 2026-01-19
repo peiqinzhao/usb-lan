@@ -1,0 +1,27 @@
+[package]
+name = "usb-lan-client"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "USB-LAN client for macOS - connects to remote USB devices"
+
+[lib]
+name = "usb_lan_client"
+path = "src/lib.rs"
+
+[[bin]]
+name = "usb-lan-client"
+path = "src/main.rs"
+
+[dependencies]
+usb-lan-core = { path = "../usb-lan-core" }
+tokio = { workspace = true }
+clap = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+anyhow = { workspace = true }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+core-graphics = { workspace = true }
+core-foundation = { workspace = true }
