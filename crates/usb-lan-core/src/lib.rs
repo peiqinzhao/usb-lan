@@ -7,8 +7,10 @@ pub mod config;
 pub mod device;
 pub mod hid;
 pub mod protocol;
+pub mod video;
 
 pub use config::Config;
 pub use device::DeviceInfo;
 pub use hid::{HidDeviceType, KeyboardModifiers, KeyboardReport, MouseReport};
 pub use protocol::{HidReport, Message, Request, Response};
+pub use video::{VideoDeviceInfo, VideoFormat, VideoFrame, VideoMessage, VideoStreamConfig};

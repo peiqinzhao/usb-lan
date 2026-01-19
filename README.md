@@ -10,6 +10,7 @@ USB-LAN allows you to connect USB input devices to a Raspberry Pi and use them o
 
 ## Features
 
+### HID Devices (Mouse & Keyboard)
 - **Mouse support** - Full mouse movement, left/right/middle click, scroll wheel
 - **Keyboard support** - All keys including modifiers (Cmd, Ctrl, Alt, Shift)
 - **Auto-discovery** - Automatically find USB-LAN servers on your network via mDNS/Bonjour
@@ -18,6 +19,12 @@ USB-LAN allows you to connect USB input devices to a Raspberry Pi and use them o
 - **System tray app** - Runs quietly in your menu bar
 - **Low latency** - Direct TCP connection for minimal input lag
 - **Multiple devices** - Connect multiple HID devices simultaneously
+
+### Webcam Streaming (Experimental)
+- **Virtual camera** - Stream USB webcam from Pi to Mac as a virtual camera
+- **Works with any app** - Appears in Zoom, FaceTime, and other video apps
+- **MJPEG streaming** - Efficient compression for LAN streaming
+- **Multiple resolutions** - Support for 480p, 720p, 1080p
 
 ## Platform Support
 
@@ -213,6 +220,31 @@ sudo systemctl start usb-lan-server
 # Check status
 sudo systemctl status usb-lan-server
 ```
+
+## Webcam Streaming (Experimental)
+
+USB-LAN can also stream video from a USB webcam connected to the Raspberry Pi.
+
+### Setup
+
+1. Connect a USB webcam to your Raspberry Pi
+2. The server will automatically detect video devices
+3. Build and install the Camera Extension on your Mac (see `crates/usb-lan-camera/BUILD_GUIDE.md`)
+4. The virtual camera "USB-LAN Camera" will appear in video apps
+
+### Supported Cameras
+
+Most USB webcams that work with V4L2 (Video for Linux) are supported:
+- Logitech webcams
+- Generic UVC cameras
+- Many other USB cameras
+
+### Limitations
+
+- Webcam feature is experimental
+- Requires building the Camera Extension with Xcode
+- Higher latency than local camera (~100-200ms on good LAN)
+- Bandwidth requirements: ~5-15 Mbps for 720p @ 30fps
 
 ## Architecture
 
