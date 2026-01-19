@@ -51,7 +51,7 @@ impl MouseReport {
         // Detect report format based on length and content
         let (buttons, dx, dy, wheel, hwheel) = if data.len() == 7 && data[0] >= 1 && data[0] <= 3 && (data[1] & 0xF8) == 0 {
             // 12-bit packed format for wireless/gaming mice (7 bytes with report ID)
-            // Format: [report_id, buttons, x_lo, x_hi|y_hi, y_lo, reserved, wheel]
+            // Format: [report_id, buttons, x_lo, x_hi|y_hi, y_lo, wheel, hwheel]
             // X = byte2 | ((byte3 & 0x0F) << 8)  (12-bit)
             // Y = (byte3 >> 4) | (byte4 << 4)    (12-bit)
             let x_raw = (data[2] as u16) | (((data[3] & 0x0F) as u16) << 8);
@@ -77,8 +77,8 @@ impl MouseReport {
                 data[1],
                 dx,
                 dy,
-                data.get(6).map(|&w| w as i8).unwrap_or(0),
-                0i8,
+                data[5] as i8,  // Wheel at byte 5
+                data[6] as i8,  // Horizontal wheel at byte 6
             )
         } else if data.len() >= 5 && data[0] != 0 && data[0] < 8 {
             // Standard format with report ID: [report_id, buttons, x, y, wheel]

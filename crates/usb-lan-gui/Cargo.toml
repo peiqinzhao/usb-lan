@@ -22,6 +22,7 @@ usb-lan-core = { path = "../usb-lan-core" }
 usb-lan-client = { path = "../usb-lan-client" }
 tauri = { workspace = true }
 tauri-plugin-opener = { workspace = true }
+tauri-plugin-single-instance = "2"
 serde = { workspace = true }
 serde_json = { workspace = true }
 tokio = { workspace = true }

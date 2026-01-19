@@ -29,6 +29,15 @@ pub fn run() {
 
     let app = tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
+            // This callback is called when a second instance is launched
+            // Bring the existing window to the foreground
+            tracing::info!("Second instance detected, focusing existing window");
+            if let Some(window) = app.get_webview_window("main") {
+                let _ = window.show();
+                let _ = window.set_focus();
+            }
+        }))
         .setup(|app| {
             // Initialize app state
             let state = Arc::new(AppState::new());
