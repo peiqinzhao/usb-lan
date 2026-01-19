@@ -78,3 +78,7 @@ export async function disconnectDevice(): Promise<void> {
 export async function startAutoConnect(): Promise<void> {
   return invoke<void>('start_auto_connect');
 }
+
+export async function updateMouseSettings(sensitivity: number, invertY: boolean): Promise<void> {
+  return invoke<void>('update_mouse_settings', { sensitivity, invertY });
+}

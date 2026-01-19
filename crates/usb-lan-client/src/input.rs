@@ -111,6 +111,26 @@ impl InputInjector {
         })
     }
 
+    /// Set mouse sensitivity multiplier at runtime
+    pub fn set_sensitivity(&mut self, sensitivity: f64) {
+        self.sensitivity = sensitivity;
+    }
+
+    /// Set Y-axis inversion at runtime
+    pub fn set_invert_y(&mut self, invert_y: bool) {
+        self.invert_y = invert_y;
+    }
+
+    /// Get current sensitivity
+    pub fn sensitivity(&self) -> f64 {
+        self.sensitivity
+    }
+
+    /// Get current invert_y setting
+    pub fn invert_y(&self) -> bool {
+        self.invert_y
+    }
+
     /// Get screen dimensions
     #[cfg(target_os = "macos")]
     fn get_screen_dimensions() -> Result<(f64, f64)> {

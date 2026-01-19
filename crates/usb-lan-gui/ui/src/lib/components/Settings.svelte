@@ -1,6 +1,6 @@
 <script lang="ts">
   import { settings } from '../stores/connection';
-  import { updateSettings } from '../api/tauri';
+  import { updateSettings, updateMouseSettings } from '../api/tauri';
 
   let sensitivity = $settings.sensitivity;
   let invertY = $settings.invert_y;
@@ -22,6 +22,15 @@
     await updateSettings($settings);
   }
 
+  // Update mouse settings in real-time (for sensitivity and invert)
+  async function handleMouseSettingsChange() {
+    try {
+      await updateMouseSettings(sensitivity, invertY);
+    } catch (e) {
+      console.error('Failed to update mouse settings:', e);
+    }
+  }
+
   // Auto-save on change
   $: if (
     sensitivity !== $settings.sensitivity ||
@@ -34,6 +43,11 @@
     // Debounced save
     const timeoutId = setTimeout(handleSave, 500);
     // Note: In a real app, we'd clean this up properly
+  }
+
+  // Real-time mouse settings update (immediate, for responsiveness)
+  $: if (sensitivity !== $settings.sensitivity || invertY !== $settings.invert_y) {
+    handleMouseSettingsChange();
   }
 </script>
 

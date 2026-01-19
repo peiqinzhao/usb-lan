@@ -94,6 +94,30 @@ pub async fn update_settings(
     Ok(())
 }
 
+/// Update mouse sensitivity at runtime
+#[tauri::command]
+pub async fn update_mouse_settings(
+    state: State<'_, Arc<AppState>>,
+    sensitivity: f64,
+    invert_y: bool,
+) -> Result<(), String> {
+    debug!("Updating mouse settings: sensitivity={}, invert_y={}", sensitivity, invert_y);
+
+    // Update the input worker if connected
+    if let Some(worker) = state.input_worker.lock().await.as_ref() {
+        worker.set_sensitivity(sensitivity);
+        worker.set_invert_y(invert_y);
+    }
+
+    // Also save to settings
+    let mut settings = state.get_settings().await;
+    settings.sensitivity = sensitivity;
+    settings.invert_y = invert_y;
+    state.update_settings(settings).await;
+
+    Ok(())
+}
+
 /// Connect to a specific device
 #[tauri::command]
 pub async fn connect_device(

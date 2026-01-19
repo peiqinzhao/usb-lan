@@ -78,13 +78,12 @@ impl InputWorker {
                     }
                 }
                 Ok(InputCommand::SetSensitivity(sens)) => {
-                    debug!("Sensitivity update requested: {}", sens);
-                    // Note: InputInjector doesn't support runtime sensitivity changes
-                    // We'd need to recreate the injector or add that feature
+                    debug!("Setting sensitivity to {}", sens);
+                    injector.set_sensitivity(sens);
                 }
                 Ok(InputCommand::SetInvertY(invert)) => {
-                    debug!("Invert Y update requested: {}", invert);
-                    // Same as above - would need to recreate or add runtime support
+                    debug!("Setting invert_y to {}", invert);
+                    injector.set_invert_y(invert);
                 }
                 Ok(InputCommand::ReleaseAll) => {
                     if let Err(e) = injector.release_all() {
@@ -116,6 +115,16 @@ impl InputWorker {
     /// Process a HID report with auto-detection
     pub fn process_report_auto(&self, data: Vec<u8>) {
         let _ = self.sender.send(InputCommand::ProcessReportAuto { data });
+    }
+
+    /// Set mouse sensitivity
+    pub fn set_sensitivity(&self, sensitivity: f64) {
+        let _ = self.sender.send(InputCommand::SetSensitivity(sensitivity));
+    }
+
+    /// Set Y-axis inversion
+    pub fn set_invert_y(&self, invert_y: bool) {
+        let _ = self.sender.send(InputCommand::SetInvertY(invert_y));
     }
 
     /// Release all keys and buttons

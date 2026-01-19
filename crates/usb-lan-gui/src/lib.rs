@@ -48,6 +48,7 @@ pub fn run() {
             commands::get_settings,
             commands::get_discovered_servers,
             commands::update_settings,
+            commands::update_mouse_settings,
             commands::connect_device,
             commands::connect_device_by_id,
             commands::disconnect_device,

@@ -48,10 +48,40 @@ impl MouseReport {
             return None;
         }
 
-        // Standard boot mouse protocol: [buttons, x, y, wheel]
-        // Some mice use: [report_id, buttons, x, y, wheel]
-        let (buttons, dx, dy, wheel, hwheel) = if data.len() >= 5 && data[0] != 0 && data[0] < 8 {
-            // Likely has report ID
+        // Detect report format based on length and content
+        let (buttons, dx, dy, wheel, hwheel) = if data.len() == 7 && data[0] >= 1 && data[0] <= 3 && (data[1] & 0xF8) == 0 {
+            // 12-bit packed format for wireless/gaming mice (7 bytes with report ID)
+            // Format: [report_id, buttons, x_lo, x_hi|y_hi, y_lo, reserved, wheel]
+            // X = byte2 | ((byte3 & 0x0F) << 8)  (12-bit)
+            // Y = (byte3 >> 4) | (byte4 << 4)    (12-bit)
+            let x_raw = (data[2] as u16) | (((data[3] & 0x0F) as u16) << 8);
+            let y_raw = ((data[3] >> 4) as u16) | ((data[4] as u16) << 4);
+
+            // Sign extend 12-bit to i16
+            let x = if x_raw & 0x800 != 0 {
+                (x_raw | 0xF000) as i16
+            } else {
+                x_raw as i16
+            };
+            let y = if y_raw & 0x800 != 0 {
+                (y_raw | 0xF000) as i16
+            } else {
+                y_raw as i16
+            };
+
+            // Scale to i8 range (divide by 4 for reasonable cursor speed)
+            let dx = (x / 4).clamp(-127, 127) as i8;
+            let dy = (y / 4).clamp(-127, 127) as i8;
+
+            (
+                data[1],
+                dx,
+                dy,
+                data.get(6).map(|&w| w as i8).unwrap_or(0),
+                0i8,
+            )
+        } else if data.len() >= 5 && data[0] != 0 && data[0] < 8 {
+            // Standard format with report ID: [report_id, buttons, x, y, wheel]
             (
                 data[1],
                 data[2] as i8,
@@ -60,6 +90,7 @@ impl MouseReport {
                 data.get(5).map(|&w| w as i8).unwrap_or(0),
             )
         } else {
+            // Standard boot mouse protocol: [buttons, x, y, wheel]
             (
                 data[0],
                 data[1] as i8,

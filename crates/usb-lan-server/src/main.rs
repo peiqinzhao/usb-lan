@@ -6,8 +6,6 @@ mod hotplug;
 mod mdns;
 mod server;
 mod usb;
-mod video;
-mod video_server;
 
 use anyhow::Result;
 use clap::Parser;
@@ -68,26 +66,9 @@ async fn main() -> Result<()> {
         }
     };
 
-    // List available video devices
-    match video::list_video_devices() {
-        Ok(devices) if !devices.is_empty() => {
-            info!("Found {} video devices:", devices.len());
-            for device in &devices {
-                info!("  {} - {}", device.id, device.name);
-            }
-        }
-        _ => {
-            info!("No video capture devices found");
-        }
-    }
-
-    // Start video server on separate port
-    let video_handle = video_server::start_video_server(args.bind.clone());
-    info!("Video server started on port {}", usb_lan_core::video::VIDEO_PORT);
-
-    // Start HID server
+    // Start server
     let addr = format!("{}:{}", args.bind, args.port);
-    info!("Starting HID server on {}", addr);
+    info!("Starting server on {}", addr);
 
     server::run_server(&addr).await?;
 

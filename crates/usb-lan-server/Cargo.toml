@@ -21,4 +21,3 @@ anyhow = { workspace = true }
 mdns-sd = "0.11"
 hostname = "0.4"
 if-addrs = "0.13"
-v4l = "0.14"
