@@ -8,6 +8,8 @@ USB-LAN allows you to connect USB input devices to a Raspberry Pi and use them o
 - **USB device sharing** - Use devices that aren't near your Mac
 - **Remote workstations** - Keep peripherals at a desk while your Mac is elsewhere
 
+![USB-LAN GUI](docs/images/demo.png)
+
 ## Features
 
 ### HID Devices (Mouse & Keyboard)
